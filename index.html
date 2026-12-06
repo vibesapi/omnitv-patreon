@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Patreon only accepts https redirect URIs. This page hands Patreon's answer (?code=…&state=…)
+     to the app's sign-in sheet, which is waiting for omnitv://patreon. Host it (for example on
+     GitHub Pages), put its URL in Config/Info.plist → OmniPatreon → RedirectURI, and add the same
+     URL to the Patreon client's redirect URIs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniTV</title>
+<style>
+  body { font: 17px -apple-system, system-ui, sans-serif; text-align: center; padding: 64px 16px; color: #1c1c1e; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f2f2f7; background: #000; } }
+  a { color: #ff424d; }
+</style>
+<script>
+  var target = "omnitv://patreon" + window.location.search;
+  window.location.replace(target);
+</script>
+</head>
+<body>
+  <p>Returning to OmniTV…</p>
+  <p><a id="open" href="omnitv://patreon">Open OmniTV</a></p>
+  <script>document.getElementById("open").href = target;</script>
+</body>
+</html>
