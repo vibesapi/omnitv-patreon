@@ -11,10 +11,6 @@
 </style>
 <script>
   var target = "omnitv://patreon" + window.location.search;
-  var sources = document.querySelector('meta[name="omnitv-sources"]');
-  if (sources && window.location.search.indexOf("code=") >= 0) {
-    target += "&sources=" + encodeURIComponent(sources.content);
-  }
   window.location.replace(target);
 </script>
 </head>
